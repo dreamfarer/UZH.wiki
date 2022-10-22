@@ -23,3 +23,27 @@ def func():
     x = 10
 func()
 ```
+
+
+Another example of this is variables that are defined only when a condition is met. If that condition fails, you cannot interact with the variable.
+Example:
+```
+x = 5
+def func():
+    if x == 5:     # evaluates to True
+        list = []
+    print(list)    # list has been defined
+    list.append(x)
+
+func()
+```
+```
+x = 6
+def func():
+    if x == 5:     # evaluates to False
+        list = []
+    print(list)    # list has not been defined. UnboundLocalError!
+    list.append(x)
+
+func()
+```
